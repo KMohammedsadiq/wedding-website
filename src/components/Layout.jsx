@@ -13,8 +13,20 @@ export default function Layout({ children }) {
 
   return (
     <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-white text-zinc-900 print:h-auto print:overflow-visible">
+      {/* Full-width & full-height transparent couple background centered on the couple */}
+      <div
+        aria-hidden="true"
+        className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden bg-white"
+      >
+        <img
+          src="/wedding-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover object-[50%_25%] sm:object-[50%_12%] opacity-40"
+        />
+      </div>
+
       {/* Header */}
-      <header className="no-print relative z-30 shrink-0 border-b border-zinc-200 bg-white">
+      <header className="no-print relative z-30 shrink-0 border-b border-zinc-200/80 bg-white/85 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <Link to="/" className="group flex items-center gap-2.5 min-w-0">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-amber-700 transition-colors group-hover:bg-zinc-200">
@@ -64,20 +76,9 @@ export default function Layout({ children }) {
         </div>
       </header>
 
-      {/* Main Content Area with centered transparent couple photo between header & footer */}
-      <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-zinc-50 print:bg-white print:overflow-visible">
-        <div
-          aria-hidden="true"
-          className="no-print pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
-        >
-          <img
-            src="/wedding-bg.jpg"
-            alt=""
-            className="h-full w-full object-contain object-center opacity-40"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden px-4 py-4 sm:px-6 sm:py-5 print:overflow-visible">
+      {/* Main Content Area */}
+      <main className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden print:bg-white print:overflow-visible">
+        <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden px-4 py-4 sm:px-6 sm:py-5 print:overflow-visible">
           {children}
         </div>
       </main>
@@ -85,7 +86,7 @@ export default function Layout({ children }) {
       {/* Sticky Mobile-First Bottom Bar */}
       <nav
         aria-label="Primary navigation"
-        className="no-print relative z-40 shrink-0 border-t border-zinc-200 bg-white pb-safe"
+        className="no-print relative z-40 shrink-0 border-t border-zinc-200/80 bg-white/85 backdrop-blur-sm pb-safe"
       >
         <div className="mx-auto flex max-w-md items-center justify-around gap-3 px-4 pt-2.5">
           <Link
