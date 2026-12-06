@@ -295,7 +295,7 @@ export default function UploadPage() {
   const completedCount = uploads.filter((u) => u.status === 'done').length;
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="card-scroll mx-auto min-h-0 w-full max-w-xl flex-1 overflow-y-auto pr-1 space-y-5">
       {/* Guest Details Card */}
       <section className="rounded-3xl border border-gold/20 bg-white/80 p-5 sm:p-6 shadow-soft backdrop-blur-md">
         <div className="flex items-start justify-between gap-3">

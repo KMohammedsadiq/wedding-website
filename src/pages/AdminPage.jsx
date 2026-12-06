@@ -147,9 +147,9 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       {/* Admin Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/25 bg-white/85 px-4 py-3.5 shadow-card backdrop-blur-md">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/25 bg-white/85 px-4 py-3.5 shadow-card backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sage-soft text-sage-dark">
             <ShieldCheck className="h-5 w-5" />
@@ -174,112 +174,114 @@ export default function AdminPage() {
         </button>
       </div>
 
-      {/* Grid */}
-      {loadingPhotos && photos.length === 0 ? (
-        <div className="flex justify-center py-16">
-          <Loader2 className="h-7 w-7 animate-spin text-gold-dark" />
-        </div>
-      ) : photos.length === 0 ? (
-        <div className="rounded-3xl border border-gold/20 bg-white/85 p-10 text-center shadow-card backdrop-blur-md">
-          <p className="font-serif text-2xl font-semibold text-charcoal">
-            No photos to moderate yet
-          </p>
-          <p className="mt-1 text-sm text-muted">
-            Guest uploads will appear here as soon as they are shared.
-          </p>
-        </div>
-      ) : (
-        <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 sm:gap-4">
-            {photos.map((photo) => {
-              const isConfirming = confirmDeleteId === photo._id;
-              const isDeleting = deletingId === photo._id;
+      {/* Scrollable Moderation Card Area */}
+      <div className="card-scroll min-h-0 flex-1 overflow-y-auto rounded-3xl border border-gold/20 bg-white/35 p-3 sm:p-4 backdrop-blur-[2px]">
+        {loadingPhotos && photos.length === 0 ? (
+          <div className="flex justify-center py-16">
+            <Loader2 className="h-7 w-7 animate-spin text-gold-dark" />
+          </div>
+        ) : photos.length === 0 ? (
+          <div className="rounded-3xl border border-gold/20 bg-white/85 p-10 text-center shadow-card backdrop-blur-md">
+            <p className="font-serif text-2xl font-semibold text-charcoal">
+              No photos to moderate yet
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              Guest uploads will appear here as soon as they are shared.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 sm:gap-4">
+              {photos.map((photo) => {
+                const isConfirming = confirmDeleteId === photo._id;
+                const isDeleting = deletingId === photo._id;
 
-              return (
-                <div
-                  key={photo._id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-gold/20 bg-white/85 shadow-card backdrop-blur-sm"
-                >
-                  <div className="relative aspect-square w-full bg-cream overflow-hidden">
-                    <img
-                      src={photo.thumbUrl}
-                      alt={photo.caption || `Photo by ${photo.guestName}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-
-                  <div className="flex flex-1 flex-col justify-between p-3 gap-2.5">
-                    <div>
-                      <p className="flex items-center gap-1 truncate text-xs font-semibold text-charcoal">
-                        <User className="h-3 w-3 shrink-0 text-gold-dark" />
-                        <span className="truncate">
-                          {photo.guestName || 'Wedding Guest'}
-                        </span>
-                      </p>
-                      {photo.caption && (
-                        <p className="mt-0.5 line-clamp-2 text-[11px] text-muted">
-                          {photo.caption}
-                        </p>
-                      )}
+                return (
+                  <div
+                    key={photo._id}
+                    className="flex flex-col overflow-hidden rounded-2xl border border-gold/20 bg-white/85 shadow-card backdrop-blur-sm"
+                  >
+                    <div className="relative aspect-square w-full bg-cream overflow-hidden">
+                      <img
+                        src={photo.thumbUrl}
+                        alt={photo.caption || `Photo by ${photo.guestName}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
 
-                    {isConfirming ? (
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(photo._id)}
-                          disabled={isDeleting}
-                          className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-rose-600 px-2.5 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
-                        >
-                          {isDeleting ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <span>Confirm</span>
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDeleteId(null)}
-                          disabled={isDeleting}
-                          className="rounded-xl border border-gold/25 bg-ivory px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-cream"
-                        >
-                          Cancel
-                        </button>
+                    <div className="flex flex-1 flex-col justify-between p-3 gap-2.5">
+                      <div>
+                        <p className="flex items-center gap-1 truncate text-xs font-semibold text-charcoal">
+                          <User className="h-3 w-3 shrink-0 text-gold-dark" />
+                          <span className="truncate">
+                            {photo.guestName || 'Wedding Guest'}
+                          </span>
+                        </p>
+                        {photo.caption && (
+                          <p className="mt-0.5 line-clamp-2 text-[11px] text-muted">
+                            {photo.caption}
+                          </p>
+                        )}
                       </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(photo._id)}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        <span>Delete</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
 
-          {hasMore && (
-            <div className="flex justify-center pt-2">
-              <button
-                type="button"
-                onClick={() => loadPhotos(page + 1, true)}
-                disabled={loadingPhotos}
-                className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-5 py-2 text-xs font-semibold text-charcoal shadow-card hover:bg-cream disabled:opacity-60"
-              >
-                {loadingPhotos ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : null}
-                <span>Load more</span>
-              </button>
+                      {isConfirming ? (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(photo._id)}
+                            disabled={isDeleting}
+                            className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-rose-600 px-2.5 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+                          >
+                            {isDeleting ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <span>Confirm</span>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            disabled={isDeleting}
+                            className="rounded-xl border border-gold/25 bg-ivory px-2.5 py-2 text-xs font-medium text-charcoal hover:bg-cream"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(photo._id)}
+                          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          )}
-        </>
-      )}
+
+            {hasMore && (
+              <div className="flex justify-center pt-4 pb-2">
+                <button
+                  type="button"
+                  onClick={() => loadPhotos(page + 1, true)}
+                  disabled={loadingPhotos}
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/90 px-5 py-2 text-xs font-semibold text-charcoal shadow-card hover:bg-cream disabled:opacity-60"
+                >
+                  {loadingPhotos ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : null}
+                  <span>Load more</span>
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

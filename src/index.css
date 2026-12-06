@@ -22,6 +22,24 @@
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
+.card-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 146, 90, 0.45) transparent;
+}
+
+.card-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(184, 146, 90, 0.45);
+  border-radius: 9999px;
+}
+
 @media print {
   body {
     background: #ffffff !important;

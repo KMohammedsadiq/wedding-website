@@ -43,7 +43,7 @@ export default function QrPage() {
   };
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="card-scroll mx-auto min-h-0 w-full max-w-xl flex-1 overflow-y-auto pr-1 space-y-5 print:overflow-visible">
       {/* Controls (hidden when printing) */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/20 bg-white/85 p-4 shadow-card backdrop-blur-md">
         <div className="flex items-center gap-2.5">

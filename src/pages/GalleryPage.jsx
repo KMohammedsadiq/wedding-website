@@ -190,9 +190,9 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       {/* Live Status Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/20 bg-white/80 px-4 py-3 shadow-card">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/20 bg-white/80 px-4 py-3 shadow-card backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-75" />
@@ -223,83 +223,85 @@ export default function GalleryPage() {
         </button>
       </div>
 
-      {/* Content */}
-      {loading ? (
-        <SkeletonGrid />
-      ) : error ? (
-        <div className="mx-auto max-w-md rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-card">
-          <p className="font-serif text-2xl font-semibold text-charcoal">
-            Unable to load gallery
-          </p>
-          <p className="mt-2 text-sm text-muted">{error}</p>
-          <button
-            type="button"
-            onClick={() => {
-              setLoading(true);
-              loadInitial();
-            }}
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-ivory hover:bg-charcoal/90"
-          >
-            <RefreshCw className="h-4 w-4" />
-            <span>Try Again</span>
-          </button>
-        </div>
-      ) : photos.length === 0 ? (
-        <div className="mx-auto max-w-md rounded-3xl border border-gold/25 bg-white/85 p-8 sm:p-10 text-center shadow-soft backdrop-blur-md">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-sage-soft text-sage-dark">
-            <Heart className="h-6 w-6" />
+      {/* Scrollable Gallery Card Area */}
+      <div className="card-scroll min-h-0 flex-1 overflow-y-auto rounded-3xl border border-gold/20 bg-white/35 p-3 sm:p-4 backdrop-blur-[2px]">
+        {loading ? (
+          <SkeletonGrid />
+        ) : error ? (
+          <div className="mx-auto my-6 max-w-md rounded-3xl border border-rose-200 bg-white/90 p-8 text-center shadow-card">
+            <p className="font-serif text-2xl font-semibold text-charcoal">
+              Unable to load gallery
+            </p>
+            <p className="mt-2 text-sm text-muted">{error}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setLoading(true);
+                loadInitial();
+              }}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-ivory hover:bg-charcoal/90"
+            >
+              <RefreshCw className="h-4 w-4" />
+              <span>Try Again</span>
+            </button>
           </div>
-          <h2 className="font-serif text-3xl font-semibold text-charcoal">
-            Be the first to share a moment
-          </h2>
-          <p className="mt-2 text-sm text-muted leading-relaxed">
-            Every candid laugh, toast, and dance floor snapshot shows up here
-            live for everyone at the celebration.
-          </p>
-          <Link
-            to="/upload"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-ivory shadow-soft transition hover:bg-charcoal/90"
-          >
-            <Camera className="h-4 w-4 text-gold-light" />
-            <span>Take the First Photo</span>
-          </Link>
-        </div>
-      ) : (
-        <>
-          <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4">
-            {photos.map((photo, index) => (
-              <GalleryTile
-                key={photo._id}
-                photo={photo}
-                onSelect={() => setLightboxIndex(index)}
-              />
-            ))}
-          </div>
-
-          {hasMore && (
-            <div className="flex justify-center pt-4">
-              <button
-                type="button"
-                onClick={handleLoadMore}
-                disabled={loadingMore}
-                className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-6 py-2.5 text-sm font-semibold text-charcoal shadow-card transition hover:bg-cream disabled:opacity-60"
-              >
-                {loadingMore ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin text-gold-dark" />
-                    <span>Loading memories…</span>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="h-4 w-4 text-gold-dark" />
-                    <span>Load earlier photos</span>
-                  </>
-                )}
-              </button>
+        ) : photos.length === 0 ? (
+          <div className="mx-auto my-6 max-w-md rounded-3xl border border-gold/25 bg-white/85 p-8 sm:p-10 text-center shadow-soft backdrop-blur-md">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-sage-soft text-sage-dark">
+              <Heart className="h-6 w-6" />
             </div>
-          )}
-        </>
-      )}
+            <h2 className="font-serif text-3xl font-semibold text-charcoal">
+              Be the first to share a moment
+            </h2>
+            <p className="mt-2 text-sm text-muted leading-relaxed">
+              Every candid laugh, toast, and dance floor snapshot shows up here
+              live for everyone at the celebration.
+            </p>
+            <Link
+              to="/upload"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-ivory shadow-soft transition hover:bg-charcoal/90"
+            >
+              <Camera className="h-4 w-4 text-gold-light" />
+              <span>Take the First Photo</span>
+            </Link>
+          </div>
+        ) : (
+          <>
+            <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4">
+              {photos.map((photo, index) => (
+                <GalleryTile
+                  key={photo._id}
+                  photo={photo}
+                  onSelect={() => setLightboxIndex(index)}
+                />
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="flex justify-center pt-4 pb-2">
+                <button
+                  type="button"
+                  onClick={handleLoadMore}
+                  disabled={loadingMore}
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/90 px-6 py-2.5 text-sm font-semibold text-charcoal shadow-card transition hover:bg-cream disabled:opacity-60"
+                >
+                  {loadingMore ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin text-gold-dark" />
+                      <span>Loading memories…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-4 w-4 text-gold-dark" />
+                      <span>Load earlier photos</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
 
       {/* Lightbox */}
       {lightboxIndex !== null && photos[lightboxIndex] && (
