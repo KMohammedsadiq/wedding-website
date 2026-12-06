@@ -149,7 +149,7 @@ export default function AdminPage() {
   return (
     <div className="space-y-5">
       {/* Admin Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/25 bg-white px-4 py-3.5 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/25 bg-white/85 px-4 py-3.5 shadow-card backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sage-soft text-sage-dark">
             <ShieldCheck className="h-5 w-5" />
@@ -180,7 +180,7 @@ export default function AdminPage() {
           <Loader2 className="h-7 w-7 animate-spin text-gold-dark" />
         </div>
       ) : photos.length === 0 ? (
-        <div className="rounded-3xl border border-gold/20 bg-white p-10 text-center shadow-card">
+        <div className="rounded-3xl border border-gold/20 bg-white/85 p-10 text-center shadow-card backdrop-blur-md">
           <p className="font-serif text-2xl font-semibold text-charcoal">
             No photos to moderate yet
           </p>
@@ -198,7 +198,7 @@ export default function AdminPage() {
               return (
                 <div
                   key={photo._id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-gold/20 bg-white shadow-card"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-gold/20 bg-white/85 shadow-card backdrop-blur-sm"
                 >
                   <div className="relative aspect-square w-full bg-cream overflow-hidden">
                     <img

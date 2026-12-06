@@ -297,7 +297,7 @@ export default function UploadPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       {/* Guest Details Card */}
-      <section className="rounded-3xl border border-gold/20 bg-white p-5 sm:p-6 shadow-soft">
+      <section className="rounded-3xl border border-gold/20 bg-white/80 p-5 sm:p-6 shadow-soft backdrop-blur-md">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
@@ -447,7 +447,7 @@ export default function UploadPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex items-center gap-3.5 rounded-2xl border border-gold/20 bg-white p-3 shadow-card"
+                  className="flex items-center gap-3.5 rounded-2xl border border-gold/20 bg-white/85 p-3 shadow-card backdrop-blur-sm"
                 >
                   <img
                     src={item.previewUrl}

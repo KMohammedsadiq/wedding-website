@@ -45,7 +45,7 @@ export default function QrPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       {/* Controls (hidden when printing) */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/20 bg-white p-4 shadow-card">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/20 bg-white/85 p-4 shadow-card backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <QrCode className="h-5 w-5 text-gold-dark" />
           <div>
@@ -109,7 +109,7 @@ export default function QrPage() {
       </div>
 
       {/* Printable Table Tent Card */}
-      <section className="print-only-card rounded-[2rem] border border-gold/30 bg-white p-8 sm:p-12 text-center shadow-soft">
+      <section className="print-only-card rounded-[2rem] border border-gold/30 bg-white/90 p-8 sm:p-12 text-center shadow-soft backdrop-blur-md print:bg-white">
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-dark">
           Share Your View
         </p>

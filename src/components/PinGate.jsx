@@ -21,7 +21,7 @@ export default function PinGate({
   };
 
   return (
-    <div className="mx-auto mt-4 max-w-md rounded-3xl border border-gold/25 bg-white p-6 sm:p-8 shadow-soft">
+    <div className="mx-auto mt-4 max-w-md rounded-3xl border border-gold/25 bg-white/80 p-6 sm:p-8 shadow-soft backdrop-blur-md">
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cream text-gold-dark border border-gold/25">
         <Lock className="h-5 w-5" />
       </div>

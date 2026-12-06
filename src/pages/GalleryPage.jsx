@@ -15,7 +15,7 @@ function GalleryTile({ photo, onSelect }) {
     <button
       type="button"
       onClick={onSelect}
-      className="group mb-3 sm:mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold/15 bg-white text-left shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft focus:outline-none focus:ring-2 focus:ring-gold/40"
+      className="group mb-3 sm:mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold/15 bg-white/85 text-left shadow-card backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft focus:outline-none focus:ring-2 focus:ring-gold/40"
     >
       <div className="relative w-full overflow-hidden bg-cream">
         {!loaded && (
@@ -245,7 +245,7 @@ export default function GalleryPage() {
           </button>
         </div>
       ) : photos.length === 0 ? (
-        <div className="mx-auto max-w-md rounded-3xl border border-gold/25 bg-white p-8 sm:p-10 text-center shadow-soft">
+        <div className="mx-auto max-w-md rounded-3xl border border-gold/25 bg-white/85 p-8 sm:p-10 text-center shadow-soft backdrop-blur-md">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-sage-soft text-sage-dark">
             <Heart className="h-6 w-6" />
           </div>

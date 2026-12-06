@@ -12,12 +12,25 @@ export default function Layout({ children }) {
   const isUpload = location.pathname === '/upload';
 
   return (
-    <div className="min-h-screen bg-ivory text-charcoal flex flex-col">
+    <div className="relative min-h-screen text-charcoal flex flex-col">
+      {/* Transparent full-site couple background */}
+      <div
+        aria-hidden="true"
+        className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ivory"
+      >
+        <img
+          src="/wedding-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ivory/55 via-ivory/35 to-ivory/65" />
+      </div>
+
       {/* Subtle decorative top accent */}
-      <div className="no-print h-1 w-full bg-gradient-to-r from-sage/40 via-gold/70 to-sage/40" />
+      <div className="no-print relative z-30 h-1 w-full bg-gradient-to-r from-sage/40 via-gold/70 to-sage/40" />
 
       {/* Header */}
-      <header className="no-print sticky top-0 z-30 border-b border-gold/15 bg-ivory/90 backdrop-blur-md">
+      <header className="no-print sticky top-0 z-30 border-b border-gold/15 bg-ivory/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <Link to="/" className="group flex items-center gap-2.5 min-w-0">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-cream text-gold-dark transition-colors group-hover:bg-gold/10">
@@ -68,14 +81,14 @@ export default function Layout({ children }) {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 sm:px-6 sm:pt-7">
+      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 sm:px-6 sm:pt-7">
         {children}
       </main>
 
       {/* Sticky Mobile-First Bottom Bar */}
       <nav
         aria-label="Primary navigation"
-        className="no-print fixed bottom-0 inset-x-0 z-40 border-t border-gold/20 bg-ivory/95 backdrop-blur-lg pb-safe"
+        className="no-print fixed bottom-0 inset-x-0 z-40 border-t border-gold/20 bg-ivory/85 backdrop-blur-lg pb-safe"
       >
         <div className="mx-auto flex max-w-md items-center justify-around gap-3 px-4 pt-2.5">
           <Link
