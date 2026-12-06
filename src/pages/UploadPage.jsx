@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Camera,
@@ -11,6 +11,7 @@ import {
   User,
   XCircle,
 } from 'lucide-react';
+import LiveCameraModal from '../components/LiveCameraModal';
 import PinGate from '../components/PinGate';
 import { useToast } from '../context/ToastContext';
 import {
@@ -29,8 +30,8 @@ import {
 
 export default function UploadPage() {
   const toast = useToast();
-  const cameraInputRef = useRef(null);
-  const galleryInputRef = useRef(null);
+
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   const [weddingPin, setWeddingPin] = useState(() => getSavedWeddingPin());
   const [pinVerified, setPinVerified] = useState(false);
@@ -197,12 +198,8 @@ export default function UploadPage() {
     }
   };
 
-  const handleFilesSelected = async (event) => {
-    const files = Array.from(event.target.files || []).filter((file) =>
-      file.type.startsWith('image/')
-    );
-    event.target.value = '';
-
+  const enqueueFiles = async (rawFiles) => {
+    const files = rawFiles.filter((file) => file.type.startsWith('image/'));
     if (files.length === 0) return;
 
     const currentGuest = guestName.trim() || 'Wedding Guest';
@@ -251,6 +248,12 @@ export default function UploadPage() {
           : `${successCount} photos added to the live wedding album!`
       );
     }
+  };
+
+  const handleFilesSelected = (event) => {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+    enqueueFiles(files);
   };
 
   const handleRetry = async (item) => {
@@ -355,29 +358,11 @@ export default function UploadPage() {
           </div>
         </div>
 
-        {/* Hidden Native File Inputs */}
-        <input
-          ref={cameraInputRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={handleFilesSelected}
-          className="hidden"
-        />
-        <input
-          ref={galleryInputRef}
-          type="file"
-          accept="image/*"
-          multiple
-          onChange={handleFilesSelected}
-          className="hidden"
-        />
-
-        {/* Primary Capture & Secondary Gallery Buttons */}
+        {/* Primary Live Camera, Native Camera Fallback & Gallery Buttons */}
         <div className="mt-6 space-y-3">
           <button
             type="button"
-            onClick={() => cameraInputRef.current?.click()}
+            onClick={() => setCameraOpen(true)}
             className="flex w-full items-center justify-center gap-3 rounded-2xl bg-charcoal px-6 py-4 text-base font-semibold text-ivory shadow-soft transition-all hover:bg-charcoal/90 active:scale-[0.99]"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 text-gold-light">
@@ -386,16 +371,44 @@ export default function UploadPage() {
             <span>Take a Photo</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => galleryInputRef.current?.click()}
-            className="flex w-full items-center justify-center gap-2.5 rounded-2xl border border-gold/30 bg-cream/70 px-5 py-3.5 text-sm font-semibold text-charcoal transition-colors hover:bg-cream"
-          >
+          <label className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl border border-gold/30 bg-cream/70 px-5 py-3.5 text-sm font-semibold text-charcoal transition-colors hover:bg-cream">
             <ImagePlus className="h-4 w-4 text-gold-dark" />
             <span>Choose from Gallery</span>
-          </button>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleFilesSelected}
+              className="sr-only"
+            />
+          </label>
+
+          <label className="block cursor-pointer text-center text-xs font-medium text-muted underline underline-offset-4 hover:text-charcoal">
+            <span>Or open your phone’s native camera app</span>
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              onChange={handleFilesSelected}
+              className="sr-only"
+            />
+          </label>
         </div>
       </section>
+
+      {cameraOpen && (
+        <LiveCameraModal
+          onCapture={(file) => {
+            setCameraOpen(false);
+            enqueueFiles([file]);
+          }}
+          onNativeFallback={(event) => {
+            setCameraOpen(false);
+            handleFilesSelected(event);
+          }}
+          onClose={() => setCameraOpen(false)}
+        />
+      )}
 
       {/* Live Upload Queue */}
       {uploads.length > 0 && (
