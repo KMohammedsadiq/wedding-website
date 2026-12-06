@@ -45,14 +45,14 @@ export default function QrPage() {
   return (
     <div className="card-scroll mx-auto min-h-0 w-full max-w-xl flex-1 overflow-y-auto pr-1 space-y-5 print:overflow-visible">
       {/* Controls (hidden when printing) */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/20 bg-white/85 p-4 shadow-card backdrop-blur-md">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-card">
         <div className="flex items-center gap-2.5">
-          <QrCode className="h-5 w-5 text-gold-dark" />
+          <QrCode className="h-5 w-5 text-amber-700" />
           <div>
-            <h2 className="font-serif text-xl font-semibold text-charcoal leading-none">
+            <h2 className="font-serif text-xl font-bold text-zinc-900 leading-none">
               Venue QR Code
             </h2>
-            <p className="mt-1 text-xs text-muted">
+            <p className="mt-1 text-xs text-zinc-600">
               Print for reception tables or signage
             </p>
           </div>
@@ -62,12 +62,12 @@ export default function QrPage() {
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-ivory px-3.5 py-2 text-xs font-semibold text-charcoal hover:bg-cream"
+            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-900 hover:bg-zinc-100"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-sage-dark" />
+              <Check className="h-3.5 w-3.5 text-emerald-600" />
             ) : (
-              <Copy className="h-3.5 w-3.5 text-gold-dark" />
+              <Copy className="h-3.5 w-3.5 text-zinc-700" />
             )}
             <span>{copied ? 'Copied' : 'Copy Link'}</span>
           </button>
@@ -75,26 +75,26 @@ export default function QrPage() {
           <button
             type="button"
             onClick={handleDownloadSvg}
-            className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-ivory px-3.5 py-2 text-xs font-semibold text-charcoal hover:bg-cream"
+            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-900 hover:bg-zinc-100"
           >
-            <Download className="h-3.5 w-3.5 text-gold-dark" />
+            <Download className="h-3.5 w-3.5 text-zinc-700" />
             <span>SVG</span>
           </button>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-4 py-2 text-xs font-semibold text-ivory hover:bg-charcoal/90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
           >
-            <Printer className="h-3.5 w-3.5 text-gold-light" />
+            <Printer className="h-3.5 w-3.5" />
             <span>Print Card</span>
           </button>
         </div>
       </div>
 
       {/* Optional local-only PIN display field for printed table cards */}
-      <div className="no-print rounded-2xl border border-gold/15 bg-cream/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <label htmlFor="card-pin" className="text-xs font-medium text-muted">
+      <div className="no-print rounded-2xl border border-zinc-200 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-card">
+        <label htmlFor="card-pin" className="text-xs font-semibold text-zinc-700">
           Optional: Show Wedding PIN on printed card
         </label>
         <input
@@ -104,12 +104,12 @@ export default function QrPage() {
           value={displayPin}
           onChange={(e) => setDisplayPin(e.target.value)}
           placeholder="e.g. 2026"
-          className="w-28 rounded-xl border border-gold/30 bg-white px-3 py-1.5 text-center text-xs font-semibold tracking-widest text-charcoal focus:border-gold focus:outline-none"
+          className="w-28 rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-center text-xs font-semibold tracking-widest text-zinc-900 focus:border-zinc-900 focus:outline-none"
         />
       </div>
 
       {/* Printable Table Tent Card */}
-      <section className="print-only-card rounded-[2rem] border border-gold/30 bg-white/90 p-8 sm:p-12 text-center shadow-soft backdrop-blur-md print:bg-white">
+      <section className="print-only-card rounded-[2rem] border border-zinc-200 bg-white/95 p-8 sm:p-12 text-center shadow-soft print:bg-white">
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-dark">
           Share Your View
         </p>

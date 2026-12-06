@@ -21,15 +21,15 @@ export default function PinGate({
   };
 
   return (
-    <div className="mx-auto mt-4 max-w-md rounded-3xl border border-gold/25 bg-white/80 p-6 sm:p-8 shadow-soft backdrop-blur-md">
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cream text-gold-dark border border-gold/25">
+    <div className="mx-auto mt-4 max-w-md rounded-3xl border border-zinc-200 bg-white/95 p-6 sm:p-8 shadow-soft">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-900 border border-zinc-200">
         <Lock className="h-5 w-5" />
       </div>
 
-      <h2 className="text-center font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+      <h2 className="text-center font-serif text-2xl sm:text-3xl font-bold text-zinc-900">
         {title}
       </h2>
-      <p className="mt-2 text-center text-sm text-muted leading-relaxed">
+      <p className="mt-2 text-center text-sm text-zinc-600 leading-relaxed">
         {description}
       </p>
 
@@ -44,13 +44,13 @@ export default function PinGate({
             onChange={(e) => setPin(e.target.value)}
             placeholder={placeholder}
             aria-label={title}
-            className="w-full rounded-2xl border border-gold/30 bg-ivory px-4 py-3.5 pr-12 text-center text-lg font-semibold tracking-[0.35em] text-charcoal placeholder:tracking-normal placeholder:font-normal placeholder:text-sm placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20"
+            className="w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3.5 pr-12 text-center text-lg font-semibold tracking-[0.35em] text-zinc-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-sm placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15"
             autoFocus
           />
           <button
             type="button"
             onClick={() => setShowPin((v) => !v)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted hover:text-charcoal"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-zinc-500 hover:text-zinc-900"
             aria-label={showPin ? 'Hide PIN' : 'Show PIN'}
           >
             {showPin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -66,7 +66,7 @@ export default function PinGate({
         <button
           type="submit"
           disabled={!pin.trim() || isVerifying}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-charcoal px-5 py-3.5 text-sm font-semibold text-ivory transition-all hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-900 px-5 py-3.5 text-sm font-semibold text-white transition-all hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isVerifying ? (
             <>

@@ -12,40 +12,19 @@ export default function Layout({ children }) {
   const isUpload = location.pathname === '/upload';
 
   return (
-    <div className="relative flex h-[100dvh] flex-col overflow-hidden text-charcoal print:h-auto print:overflow-visible">
-      {/* Transparent full-site couple background: blurred edge fill + centered uncropped couple */}
-      <div
-        aria-hidden="true"
-        className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ivory"
-      >
-        <img
-          src="/wedding-bg.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-25 blur-2xl"
-        />
-        <img
-          src="/wedding-bg.jpg"
-          alt=""
-          className="relative h-full w-full object-contain object-center opacity-35"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory/45 via-ivory/25 to-ivory/50" />
-      </div>
-
-      {/* Subtle decorative top accent */}
-      <div className="no-print relative z-30 h-1 shrink-0 w-full bg-gradient-to-r from-sage/40 via-gold/70 to-sage/40" />
-
+    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-white text-zinc-900 print:h-auto print:overflow-visible">
       {/* Header */}
-      <header className="no-print relative z-30 shrink-0 border-b border-gold/15 bg-ivory/80 backdrop-blur-md">
+      <header className="no-print relative z-30 shrink-0 border-b border-zinc-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <Link to="/" className="group flex items-center gap-2.5 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-cream text-gold-dark transition-colors group-hover:bg-gold/10">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-amber-700 transition-colors group-hover:bg-zinc-200">
               <Sparkles className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <h1 className="truncate font-serif text-xl sm:text-2xl font-semibold tracking-tight text-charcoal leading-none">
+              <h1 className="truncate font-serif text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 leading-none">
                 {WEDDING_TITLE}
               </h1>
-              <p className="mt-0.5 truncate text-[11px] uppercase tracking-[0.16em] text-muted">
+              <p className="mt-0.5 truncate text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-600">
                 {WEDDING_SUBTITLE}
               </p>
             </div>
@@ -55,10 +34,10 @@ export default function Layout({ children }) {
             <NavLink
               to="/qr"
               className={({ isActive }) =>
-                `inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'bg-charcoal text-ivory'
-                    : 'text-muted hover:bg-cream hover:text-charcoal'
+                    ? 'bg-zinc-900 text-white'
+                    : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900'
                 }`
               }
               title="Venue QR Code"
@@ -70,10 +49,10 @@ export default function Layout({ children }) {
             <NavLink
               to="/admin"
               className={({ isActive }) =>
-                `inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'bg-charcoal text-ivory'
-                    : 'text-muted hover:bg-cream hover:text-charcoal'
+                    ? 'bg-zinc-900 text-white'
+                    : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900'
                 }`
               }
               title="Admin Moderation"
@@ -85,23 +64,36 @@ export default function Layout({ children }) {
         </div>
       </header>
 
-      {/* Main Content (locked to viewport; child cards handle internal scrolling) */}
-      <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden px-4 py-4 sm:px-6 sm:py-5 print:overflow-visible">
-        {children}
+      {/* Main Content Area with centered transparent couple photo between header & footer */}
+      <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-zinc-50 print:bg-white print:overflow-visible">
+        <div
+          aria-hidden="true"
+          className="no-print pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
+        >
+          <img
+            src="/wedding-bg.jpg"
+            alt=""
+            className="h-full w-full object-contain object-center opacity-40"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden px-4 py-4 sm:px-6 sm:py-5 print:overflow-visible">
+          {children}
+        </div>
       </main>
 
       {/* Sticky Mobile-First Bottom Bar */}
       <nav
         aria-label="Primary navigation"
-        className="no-print relative z-40 shrink-0 border-t border-gold/20 bg-ivory/85 backdrop-blur-lg pb-safe"
+        className="no-print relative z-40 shrink-0 border-t border-zinc-200 bg-white pb-safe"
       >
         <div className="mx-auto flex max-w-md items-center justify-around gap-3 px-4 pt-2.5">
           <Link
             to="/"
             className={`flex flex-1 items-center justify-center gap-2 rounded-full py-3 px-4 text-sm font-semibold transition-all ${
               isGallery
-                ? 'bg-cream text-charcoal ring-1 ring-gold/30 shadow-card'
-                : 'text-muted hover:bg-cream/70 hover:text-charcoal'
+                ? 'bg-zinc-100 text-zinc-900 ring-1 ring-zinc-300'
+                : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
             }`}
           >
             <Images className="h-4 w-4" />
@@ -110,13 +102,13 @@ export default function Layout({ children }) {
 
           <Link
             to="/upload"
-            className={`flex flex-[1.25] items-center justify-center gap-2 rounded-full py-3 px-5 text-sm font-semibold shadow-soft transition-all active:scale-[0.98] ${
+            className={`flex flex-[1.25] items-center justify-center gap-2 rounded-full py-3 px-5 text-sm font-semibold shadow-sm transition-all active:scale-[0.98] ${
               isUpload
-                ? 'bg-gold-dark text-white ring-2 ring-gold/40'
-                : 'bg-charcoal text-ivory hover:bg-charcoal/90'
+                ? 'bg-amber-700 text-white'
+                : 'bg-zinc-900 text-white hover:bg-zinc-800'
             }`}
           >
-            <Camera className="h-4 w-4 text-gold-light" />
+            <Camera className="h-4 w-4" />
             <span>Snap Photo</span>
           </Link>
         </div>

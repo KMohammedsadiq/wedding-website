@@ -297,23 +297,23 @@ export default function UploadPage() {
   return (
     <div className="card-scroll mx-auto min-h-0 w-full max-w-xl flex-1 overflow-y-auto pr-1 space-y-5">
       {/* Guest Details Card */}
-      <section className="rounded-3xl border border-gold/20 bg-white/80 p-5 sm:p-6 shadow-soft backdrop-blur-md">
+      <section className="rounded-3xl border border-zinc-200 bg-white/95 p-5 sm:p-6 shadow-soft">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-zinc-900">
               Share a Memory
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-muted">
+            <p className="mt-1 text-xs sm:text-sm text-zinc-600">
               Photos appear live in the album seconds after you snap them.
             </p>
           </div>
           <button
             type="button"
             onClick={handleChangePin}
-            className="inline-flex items-center gap-1 rounded-full border border-gold/25 bg-ivory px-2.5 py-1 text-[11px] font-medium text-muted hover:text-charcoal"
+            className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-zinc-50 px-2.5 py-1 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900"
             title="Change Wedding PIN"
           >
-            <KeyRound className="h-3 w-3 text-gold-dark" />
+            <KeyRound className="h-3 w-3 text-amber-700" />
             <span>PIN OK</span>
           </button>
         </div>
@@ -322,9 +322,9 @@ export default function UploadPage() {
           <div>
             <label
               htmlFor="guest-name"
-              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted"
+              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-700"
             >
-              <User className="h-3.5 w-3.5 text-gold-dark" />
+              <User className="h-3.5 w-3.5 text-amber-700" />
               <span>Your Name (optional)</span>
             </label>
             <input
@@ -334,16 +334,16 @@ export default function UploadPage() {
               value={guestName}
               onChange={(e) => handleGuestNameChange(e.target.value)}
               placeholder="e.g., Aunt Maya & Uncle Raj"
-              className="w-full rounded-2xl border border-gold/25 bg-ivory px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20"
+              className="w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15"
             />
           </div>
 
           <div>
             <label
               htmlFor="photo-caption"
-              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted"
+              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-700"
             >
-              <Sparkles className="h-3.5 w-3.5 text-gold-dark" />
+              <Sparkles className="h-3.5 w-3.5 text-amber-700" />
               <span>Caption (optional)</span>
             </label>
             <input
@@ -353,7 +353,7 @@ export default function UploadPage() {
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder="Cheers to the happy couple!"
-              className="w-full rounded-2xl border border-gold/25 bg-ivory px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20"
+              className="w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15"
             />
           </div>
         </div>
@@ -363,16 +363,16 @@ export default function UploadPage() {
           <button
             type="button"
             onClick={() => setCameraOpen(true)}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-charcoal px-6 py-4 text-base font-semibold text-ivory shadow-soft transition-all hover:bg-charcoal/90 active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-zinc-900 px-6 py-4 text-base font-semibold text-white shadow-sm transition-all hover:bg-zinc-800 active:scale-[0.99]"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 text-gold-light">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-amber-300">
               <Camera className="h-5 w-5" />
             </span>
             <span>Take a Photo</span>
           </button>
 
-          <label className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl border border-gold/30 bg-cream/70 px-5 py-3.5 text-sm font-semibold text-charcoal transition-colors hover:bg-cream">
-            <ImagePlus className="h-4 w-4 text-gold-dark" />
+          <label className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl border border-zinc-300 bg-zinc-50 px-5 py-3.5 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-100">
+            <ImagePlus className="h-4 w-4 text-zinc-700" />
             <span>Choose from Gallery</span>
             <input
               type="file"
@@ -383,7 +383,7 @@ export default function UploadPage() {
             />
           </label>
 
-          <label className="block cursor-pointer text-center text-xs font-medium text-muted underline underline-offset-4 hover:text-charcoal">
+          <label className="block cursor-pointer text-center text-xs font-semibold text-zinc-700 underline underline-offset-4 hover:text-zinc-900">
             <span>Or open your phone’s native camera app</span>
             <input
               type="file"
@@ -447,7 +447,7 @@ export default function UploadPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex items-center gap-3.5 rounded-2xl border border-gold/20 bg-white/85 p-3 shadow-card backdrop-blur-sm"
+                  className="flex items-center gap-3.5 rounded-2xl border border-zinc-200 bg-white/95 p-3 shadow-card"
                 >
                   <img
                     src={item.previewUrl}
